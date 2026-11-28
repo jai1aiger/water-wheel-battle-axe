@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "A": "minecraft:netherite_axe",
+    "B": "minecraft:beacon",
+    "H": "minecraft:heart_of_the_sea"
+  },
+  "pattern": [
+    "BHB",
+    "HAH",
+    "BHB"
+  ],
+  "result": {
+    "id": "water_wheel_axe:water_wheel_axe",
+    "count": 1
+  }
+}

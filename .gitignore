@@ -1,0 +1,17 @@
+# Gradle & Build Artifacts
+.gradle/
+build/
+out/
+run/
+*.log
+
+# IDE & OS
+.vscode/
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Live Preview Dependencies & Generated Static Dist
+live-preview/node_modules/
+live-preview/dist/

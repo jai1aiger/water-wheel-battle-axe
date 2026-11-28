@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "id": "water_wheel_axe",
+  "version": "${version}",
+  "name": "Water Wheel Battle Axe",
+  "description": "Blue Berserker Greataxe with 10s Water Wheel defensive aura, vertical spinning throw, explosive water slash impact, screen shake, and parabolic return.",
+  "authors": [
+    "Pedin"
+  ],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.pedin.waterwheelaxe.WaterWheelAxeMod"
+    ],
+    "client": [
+      "com.pedin.waterwheelaxe.client.WaterWheelAxeClient"
+    ]
+  },
+  "mixins": [
+    "water_wheel_axe.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.2",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "water_bomb": {
+    "subtitle": "subtitles.water_wheel_axe.water_bomb",
+    "sounds": [
+      {
+        "name": "water_wheel_axe:water_bomb",
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ]
+  }
+}

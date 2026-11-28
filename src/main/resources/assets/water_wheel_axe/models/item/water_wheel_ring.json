@@ -1,0 +1,1397 @@
+{
+  "credit": "Water Wheel Battle Axe",
+  "ambientocclusion": true,
+  "gui_light": "front",
+  "textures": {
+    "1": "water_wheel_axe:item/water_wheel",
+    "2": "water_wheel_axe:item/water_wheel_spray",
+    "3": "water_wheel_axe:item/water_wheel_rim",
+    "particle": "water_wheel_axe:item/berserkers_greataxe_blue"
+  },
+  "elements": [
+    {
+      "name": "water_wheel_vortex_disc",
+      "from": [
+        -5.0,
+        -5.0,
+        8.0
+      ],
+      "to": [
+        21.0,
+        21.0,
+        8.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            16,
+            0,
+            0,
+            16
+          ],
+          "texture": "#1"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#1"
+        }
+      },
+      "light_emission": 15,
+      "shade": false
+    },
+    {
+      "name": "water_wheel_spray_front",
+      "from": [
+        -5.5,
+        -5.5,
+        8.4375
+      ],
+      "to": [
+        21.5,
+        21.5,
+        8.4375
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            16,
+            0,
+            0,
+            16
+          ],
+          "texture": "#2"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#2"
+        }
+      },
+      "light_emission": 15,
+      "shade": false
+    },
+    {
+      "name": "water_wheel_spray_back",
+      "from": [
+        -5.5,
+        -5.5,
+        7.5625
+      ],
+      "to": [
+        21.5,
+        21.5,
+        7.5625
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            16,
+            0,
+            0,
+            16
+          ],
+          "texture": "#2"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#2"
+        }
+      },
+      "light_emission": 15,
+      "shade": false
+    },
+    {
+      "name": "water_wheel_rim_0",
+      "from": [
+        5.60278,
+        19.25,
+        7.75
+      ],
+      "to": [
+        10.39722,
+        20.25,
+        8.25
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            16,
+            0,
+            0,
+            16
+          ],
+          "texture": "#3"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#3"
+        },
+        "east": {
+          "uv": [
+            0,
+            6,
+            4,
+            10
+          ],
+          "texture": "#3"
+        },
+        "west": {
+          "uv": [
+            0,
+            6,
+            4,
+            10
+          ],
+          "texture": "#3"
+        },
+        "up": {
+          "uv": [
+            0,
+            6,
+            16,
+            10
+          ],
+          "texture": "#3"
+        },
+        "down": {
+          "uv": [
+            0,
+            6,
+            16,
+            10
+          ],
+          "texture": "#3"
+        }
+      },
+      "light_emission": 15,
+      "shade": false
+    },
+    {
+      "name": "water_wheel_rim_1",
+      "from": [
+        10.09931,
+        18.35558,
+        7.75
+      ],
+      "to": [
+        14.89375,
+        19.35558,
+        8.25
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            16,
+            0,
+            0,
+            16
+          ],
+          "texture": "#3"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#3"
+        },
+        "east": {
+          "uv": [
+            0,
+            6,
+            4,
+            10
+          ],
+          "texture": "#3"
+        },
+        "west": {
+          "uv": [
+            0,
+            6,
+            4,
+            10
+          ],
+          "texture": "#3"
+        },
+        "up": {
+          "uv": [
+            0,
+            6,
+            16,
+            10
+          ],
+          "texture": "#3"
+        },
+        "down": {
+          "uv": [
+            0,
+            6,
+            16,
+            10
+          ],
+          "texture": "#3"
+        }
+      },
+      "rotation": {
+        "origin": [
+          12.49653,
+          18.85558,
+          8.0
+        ],
+        "axis": "z",
+        "angle": -22.5
+      },
+      "light_emission": 15,
+      "shade": false
+    },
+    {
+      "name": "water_wheel_rim_2",
+      "from": [
+        13.91128,
+        15.8085,
+        7.75
+      ],
+      "to": [
+        18.70572,
+        16.8085,
+        8.25
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            16,
+            0,
+            0,
+            16
+          ],
+          "texture": "#3"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#3"
+        },
+        "east": {
+          "uv": [
+            0,
+            6,
+            4,
+            10
+          ],
+          "texture": "#3"
+        },
+        "west": {
+          "uv": [
+            0,
+            6,
+            4,
+            10
+          ],
+          "texture": "#3"
+        },
+        "up": {
+          "uv": [
+            0,
+            6,
+            16,
+            10
+          ],
+          "texture": "#3"
+        },
+        "down": {
+          "uv": [
+            0,
+            6,
+            16,
+            10
+          ],
+          "texture": "#3"
+        }
+      },
+      "rotation": {
+        "origin": [
+          16.3085,
+          16.3085,
+          8.0
+        ],
+        "axis": "z",
+        "angle": -45.0
+      },
+      "light_emission": 15,
+      "shade": false
+    },
+    {
+      "name": "water_wheel_rim_3",
+      "from": [
+        18.35558,
+        10.09931,
+        7.75
+      ],
+      "to": [
+        19.35558,
+        14.89375,
+        8.25
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            16,
+            0,
+            0,
+            16
+          ],
+          "texture": "#3",
+          "rotation": 270
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#3",
+          "rotation": 90
+        },
+        "east": {
+          "uv": [
+            0,
+            6,
+            16,
+            10
+          ],
+          "texture": "#3"
+        },
+        "west": {
+          "uv": [
+            0,
+            6,
+            16,
+            10
+          ],
+          "texture": "#3"
+        },
+        "up": {
+          "uv": [
+            0,
+            6,
+            4,
+            10
+          ],
+          "texture": "#3"
+        },
+        "down": {
+          "uv": [
+            0,
+            6,
+            4,
+            10
+          ],
+          "texture": "#3"
+        }
+      },
+      "rotation": {
+        "origin": [
+          18.85558,
+          12.49653,
+          8.0
+        ],
+        "axis": "z",
+        "angle": 22.5
+      },
+      "light_emission": 15,
+      "shade": false
+    },
+    {
+      "name": "water_wheel_rim_4",
+      "from": [
+        19.25,
+        5.60278,
+        7.75
+      ],
+      "to": [
+        20.25,
+        10.39722,
+        8.25
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            16,
+            0,
+            0,
+            16
+          ],
+          "texture": "#3",
+          "rotation": 270
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#3",
+          "rotation": 90
+        },
+        "east": {
+          "uv": [
+            0,
+            6,
+            16,
+            10
+          ],
+          "texture": "#3"
+        },
+        "west": {
+          "uv": [
+            0,
+            6,
+            16,
+            10
+          ],
+          "texture": "#3"
+        },
+        "up": {
+          "uv": [
+            0,
+            6,
+            4,
+            10
+          ],
+          "texture": "#3"
+        },
+        "down": {
+          "uv": [
+            0,
+            6,
+            4,
+            10
+          ],
+          "texture": "#3"
+        }
+      },
+      "light_emission": 15,
+      "shade": false
+    },
+    {
+      "name": "water_wheel_rim_5",
+      "from": [
+        18.35558,
+        1.10625,
+        7.75
+      ],
+      "to": [
+        19.35558,
+        5.90069,
+        8.25
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            16,
+            0,
+            0,
+            16
+          ],
+          "texture": "#3",
+          "rotation": 270
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#3",
+          "rotation": 90
+        },
+        "east": {
+          "uv": [
+            0,
+            6,
+            16,
+            10
+          ],
+          "texture": "#3"
+        },
+        "west": {
+          "uv": [
+            0,
+            6,
+            16,
+            10
+          ],
+          "texture": "#3"
+        },
+        "up": {
+          "uv": [
+            0,
+            6,
+            4,
+            10
+          ],
+          "texture": "#3"
+        },
+        "down": {
+          "uv": [
+            0,
+            6,
+            4,
+            10
+          ],
+          "texture": "#3"
+        }
+      },
+      "rotation": {
+        "origin": [
+          18.85558,
+          3.50347,
+          8.0
+        ],
+        "axis": "z",
+        "angle": -22.5
+      },
+      "light_emission": 15,
+      "shade": false
+    },
+    {
+      "name": "water_wheel_rim_6",
+      "from": [
+        15.8085,
+        -2.70572,
+        7.75
+      ],
+      "to": [
+        16.8085,
+        2.08872,
+        8.25
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            16,
+            0,
+            0,
+            16
+          ],
+          "texture": "#3",
+          "rotation": 270
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#3",
+          "rotation": 90
+        },
+        "east": {
+          "uv": [
+            0,
+            6,
+            16,
+            10
+          ],
+          "texture": "#3"
+        },
+        "west": {
+          "uv": [
+            0,
+            6,
+            16,
+            10
+          ],
+          "texture": "#3"
+        },
+        "up": {
+          "uv": [
+            0,
+            6,
+            4,
+            10
+          ],
+          "texture": "#3"
+        },
+        "down": {
+          "uv": [
+            0,
+            6,
+            4,
+            10
+          ],
+          "texture": "#3"
+        }
+      },
+      "rotation": {
+        "origin": [
+          16.3085,
+          -0.3085,
+          8.0
+        ],
+        "axis": "z",
+        "angle": -45.0
+      },
+      "light_emission": 15,
+      "shade": false
+    },
+    {
+      "name": "water_wheel_rim_7",
+      "from": [
+        10.09931,
+        -3.35558,
+        7.75
+      ],
+      "to": [
+        14.89375,
+        -2.35558,
+        8.25
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            16,
+            16,
+            0,
+            0
+          ],
+          "texture": "#3"
+        },
+        "south": {
+          "uv": [
+            0,
+            16,
+            16,
+            0
+          ],
+          "texture": "#3"
+        },
+        "east": {
+          "uv": [
+            0,
+            6,
+            4,
+            10
+          ],
+          "texture": "#3"
+        },
+        "west": {
+          "uv": [
+            0,
+            6,
+            4,
+            10
+          ],
+          "texture": "#3"
+        },
+        "up": {
+          "uv": [
+            0,
+            6,
+            16,
+            10
+          ],
+          "texture": "#3"
+        },
+        "down": {
+          "uv": [
+            0,
+            6,
+            16,
+            10
+          ],
+          "texture": "#3"
+        }
+      },
+      "rotation": {
+        "origin": [
+          12.49653,
+          -2.85558,
+          8.0
+        ],
+        "axis": "z",
+        "angle": 22.5
+      },
+      "light_emission": 15,
+      "shade": false
+    },
+    {
+      "name": "water_wheel_rim_8",
+      "from": [
+        5.60278,
+        -4.25,
+        7.75
+      ],
+      "to": [
+        10.39722,
+        -3.25,
+        8.25
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            16,
+            16,
+            0,
+            0
+          ],
+          "texture": "#3"
+        },
+        "south": {
+          "uv": [
+            0,
+            16,
+            16,
+            0
+          ],
+          "texture": "#3"
+        },
+        "east": {
+          "uv": [
+            0,
+            6,
+            4,
+            10
+          ],
+          "texture": "#3"
+        },
+        "west": {
+          "uv": [
+            0,
+            6,
+            4,
+            10
+          ],
+          "texture": "#3"
+        },
+        "up": {
+          "uv": [
+            0,
+            6,
+            16,
+            10
+          ],
+          "texture": "#3"
+        },
+        "down": {
+          "uv": [
+            0,
+            6,
+            16,
+            10
+          ],
+          "texture": "#3"
+        }
+      },
+      "light_emission": 15,
+      "shade": false
+    },
+    {
+      "name": "water_wheel_rim_9",
+      "from": [
+        1.10625,
+        -3.35558,
+        7.75
+      ],
+      "to": [
+        5.90069,
+        -2.35558,
+        8.25
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            16,
+            16,
+            0,
+            0
+          ],
+          "texture": "#3"
+        },
+        "south": {
+          "uv": [
+            0,
+            16,
+            16,
+            0
+          ],
+          "texture": "#3"
+        },
+        "east": {
+          "uv": [
+            0,
+            6,
+            4,
+            10
+          ],
+          "texture": "#3"
+        },
+        "west": {
+          "uv": [
+            0,
+            6,
+            4,
+            10
+          ],
+          "texture": "#3"
+        },
+        "up": {
+          "uv": [
+            0,
+            6,
+            16,
+            10
+          ],
+          "texture": "#3"
+        },
+        "down": {
+          "uv": [
+            0,
+            6,
+            16,
+            10
+          ],
+          "texture": "#3"
+        }
+      },
+      "rotation": {
+        "origin": [
+          3.50347,
+          -2.85558,
+          8.0
+        ],
+        "axis": "z",
+        "angle": -22.5
+      },
+      "light_emission": 15,
+      "shade": false
+    },
+    {
+      "name": "water_wheel_rim_10",
+      "from": [
+        -2.70572,
+        -0.8085,
+        7.75
+      ],
+      "to": [
+        2.08872,
+        0.1915,
+        8.25
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            16,
+            16,
+            0,
+            0
+          ],
+          "texture": "#3"
+        },
+        "south": {
+          "uv": [
+            0,
+            16,
+            16,
+            0
+          ],
+          "texture": "#3"
+        },
+        "east": {
+          "uv": [
+            0,
+            6,
+            4,
+            10
+          ],
+          "texture": "#3"
+        },
+        "west": {
+          "uv": [
+            0,
+            6,
+            4,
+            10
+          ],
+          "texture": "#3"
+        },
+        "up": {
+          "uv": [
+            0,
+            6,
+            16,
+            10
+          ],
+          "texture": "#3"
+        },
+        "down": {
+          "uv": [
+            0,
+            6,
+            16,
+            10
+          ],
+          "texture": "#3"
+        }
+      },
+      "rotation": {
+        "origin": [
+          -0.3085,
+          -0.3085,
+          8.0
+        ],
+        "axis": "z",
+        "angle": -45.0
+      },
+      "light_emission": 15,
+      "shade": false
+    },
+    {
+      "name": "water_wheel_rim_11",
+      "from": [
+        -3.35558,
+        1.10625,
+        7.75
+      ],
+      "to": [
+        -2.35558,
+        5.90069,
+        8.25
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            16,
+            0,
+            0,
+            16
+          ],
+          "texture": "#3",
+          "rotation": 90
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#3",
+          "rotation": 270
+        },
+        "east": {
+          "uv": [
+            0,
+            6,
+            16,
+            10
+          ],
+          "texture": "#3"
+        },
+        "west": {
+          "uv": [
+            0,
+            6,
+            16,
+            10
+          ],
+          "texture": "#3"
+        },
+        "up": {
+          "uv": [
+            0,
+            6,
+            4,
+            10
+          ],
+          "texture": "#3"
+        },
+        "down": {
+          "uv": [
+            0,
+            6,
+            4,
+            10
+          ],
+          "texture": "#3"
+        }
+      },
+      "rotation": {
+        "origin": [
+          -2.85558,
+          3.50347,
+          8.0
+        ],
+        "axis": "z",
+        "angle": 22.5
+      },
+      "light_emission": 15,
+      "shade": false
+    },
+    {
+      "name": "water_wheel_rim_12",
+      "from": [
+        -4.25,
+        5.60278,
+        7.75
+      ],
+      "to": [
+        -3.25,
+        10.39722,
+        8.25
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            16,
+            0,
+            0,
+            16
+          ],
+          "texture": "#3",
+          "rotation": 90
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#3",
+          "rotation": 270
+        },
+        "east": {
+          "uv": [
+            0,
+            6,
+            16,
+            10
+          ],
+          "texture": "#3"
+        },
+        "west": {
+          "uv": [
+            0,
+            6,
+            16,
+            10
+          ],
+          "texture": "#3"
+        },
+        "up": {
+          "uv": [
+            0,
+            6,
+            4,
+            10
+          ],
+          "texture": "#3"
+        },
+        "down": {
+          "uv": [
+            0,
+            6,
+            4,
+            10
+          ],
+          "texture": "#3"
+        }
+      },
+      "light_emission": 15,
+      "shade": false
+    },
+    {
+      "name": "water_wheel_rim_13",
+      "from": [
+        -3.35558,
+        10.09931,
+        7.75
+      ],
+      "to": [
+        -2.35558,
+        14.89375,
+        8.25
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            16,
+            0,
+            0,
+            16
+          ],
+          "texture": "#3",
+          "rotation": 90
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#3",
+          "rotation": 270
+        },
+        "east": {
+          "uv": [
+            0,
+            6,
+            16,
+            10
+          ],
+          "texture": "#3"
+        },
+        "west": {
+          "uv": [
+            0,
+            6,
+            16,
+            10
+          ],
+          "texture": "#3"
+        },
+        "up": {
+          "uv": [
+            0,
+            6,
+            4,
+            10
+          ],
+          "texture": "#3"
+        },
+        "down": {
+          "uv": [
+            0,
+            6,
+            4,
+            10
+          ],
+          "texture": "#3"
+        }
+      },
+      "rotation": {
+        "origin": [
+          -2.85558,
+          12.49653,
+          8.0
+        ],
+        "axis": "z",
+        "angle": -22.5
+      },
+      "light_emission": 15,
+      "shade": false
+    },
+    {
+      "name": "water_wheel_rim_14",
+      "from": [
+        -0.8085,
+        13.91128,
+        7.75
+      ],
+      "to": [
+        0.1915,
+        18.70572,
+        8.25
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            16,
+            0,
+            0,
+            16
+          ],
+          "texture": "#3",
+          "rotation": 90
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#3",
+          "rotation": 270
+        },
+        "east": {
+          "uv": [
+            0,
+            6,
+            16,
+            10
+          ],
+          "texture": "#3"
+        },
+        "west": {
+          "uv": [
+            0,
+            6,
+            16,
+            10
+          ],
+          "texture": "#3"
+        },
+        "up": {
+          "uv": [
+            0,
+            6,
+            4,
+            10
+          ],
+          "texture": "#3"
+        },
+        "down": {
+          "uv": [
+            0,
+            6,
+            4,
+            10
+          ],
+          "texture": "#3"
+        }
+      },
+      "rotation": {
+        "origin": [
+          -0.3085,
+          16.3085,
+          8.0
+        ],
+        "axis": "z",
+        "angle": -45.0
+      },
+      "light_emission": 15,
+      "shade": false
+    },
+    {
+      "name": "water_wheel_rim_15",
+      "from": [
+        1.10625,
+        18.35558,
+        7.75
+      ],
+      "to": [
+        5.90069,
+        19.35558,
+        8.25
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            16,
+            0,
+            0,
+            16
+          ],
+          "texture": "#3"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#3"
+        },
+        "east": {
+          "uv": [
+            0,
+            6,
+            4,
+            10
+          ],
+          "texture": "#3"
+        },
+        "west": {
+          "uv": [
+            0,
+            6,
+            4,
+            10
+          ],
+          "texture": "#3"
+        },
+        "up": {
+          "uv": [
+            0,
+            6,
+            16,
+            10
+          ],
+          "texture": "#3"
+        },
+        "down": {
+          "uv": [
+            0,
+            6,
+            16,
+            10
+          ],
+          "texture": "#3"
+        }
+      },
+      "rotation": {
+        "origin": [
+          3.50347,
+          18.85558,
+          8.0
+        ],
+        "axis": "z",
+        "angle": 22.5
+      },
+      "light_emission": 15,
+      "shade": false
+    }
+  ],
+  "display": {
+    "fixed": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "installCommand": "cd live-preview && npm install --no-audit --no-fund",
+  "buildCommand": "node live-preview/build-static.mjs",
+  "outputDirectory": "live-preview/dist"
+}
