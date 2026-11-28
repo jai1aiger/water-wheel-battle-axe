@@ -1,0 +1,42 @@
+{
+  "timestamp": 1795855533524,
+  "warnings": [],
+  "wheelAura": {
+    "spinSpeed": 9,
+    "heightY": 0.45,
+    "scale": 4.74,
+    "auraRadius": 4,
+    "auraDamage": 2
+  },
+  "chargingPose": {
+    "axeY": 0.88,
+    "axeZ": 0.44,
+    "axeTiltX": 26,
+    "axeScale": 1.1
+  },
+  "groundChop": {
+    "axeYawY": 90,
+    "axeScale": 1.25,
+    "slamRadius": 10,
+    "slamDamage": 10,
+    "cooldownTicks": 100,
+    "earthDustColor": "#8C7355",
+    "stoneDustColor": "#A69E92"
+  },
+  "thrownAxe": {
+    "spinSpeed": 38,
+    "heightY": 0.55,
+    "yawOffset": 90,
+    "scale": 2.1,
+    "impactAoeRadius": 8,
+    "directImpactDamage": 600
+  },
+  "firstPerson": {
+    "chargeY": -0.62,
+    "chargeZ": -0.84,
+    "chargeTiltX": -22,
+    "chargeScale": 0.56,
+    "slamYawY": 78,
+    "slamScale": 0.74
+  }
+}

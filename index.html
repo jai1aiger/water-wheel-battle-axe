@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Water Wheel Battle Axe — Live Code &amp; 3D Mod Studio</title>
+  <style>
+    :root {
+      --bg: #081019;
+      --panel: #0e1826;
+      --panel-glass: rgba(12, 22, 36, 0.9);
+      --border: rgba(56, 189, 248, 0.28);
+      --accent: #38bdf8;
+      --text: #e6f4ff;
+      --muted: #8eaac7;
+      --good: #34d399;
+      --warn: #f59e0b;
+      --bad: #f87171;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, Segoe UI, system-ui, -apple-system, sans-serif;
+    }
+    .app-shell {
+      display: grid;
+      grid-template-columns: 470px 1fr 330px;
+      width: 100vw;
+      height: 100vh;
+    }
+    .app-shell.editor-hidden {
+      grid-template-columns: 0px 1fr 330px;
+    }
+    .editor-pane {
+      display: flex;
+      flex-direction: column;
+      background: #0b131f;
+      border-right: 1px solid var(--border);
+      overflow: hidden;
+      min-width: 0;
+    }
+    .editor-header {
+      padding: 10px 12px;
+      background: #101c2d;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .title {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(52, 211, 153, 0.14);
+      border: 1px solid rgba(52, 211, 153, 0.4);
+      color: var(--good);
+    }
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+      box-shadow: 0 0 8px currentColor;
+    }
+    select, input[type="number"], input[type="text"] {
+      background: #080f18;
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 6px;
+      padding: 5px 8px;
+      font-size: 12px;
+      font-family: Consolas, Menlo, monospace;
+    }
+    select:focus, input:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+    #code-editor {
+      flex: 1;
+      width: 100%;
+      resize: none;
+      border: none;
+      padding: 12px;
+      background: #080e17;
+      color: #d6ebff;
+      font-family: Consolas, "Cascadia Code", Menlo, monospace;
+      font-size: 12.5px;
+      line-height: 1.5;
+      tab-size: 4;
+      white-space: pre;
+      overflow: auto;
+    }
+    .editor-footer {
+      padding: 6px 12px;
+      background: #0f1928;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .viewport-pane {
+      position: relative;
+      overflow: hidden;
+      min-width: 0;
+    }
+    #canvas-host {
+      position: absolute;
+      inset: 0;
+    }
+    .hud-top-left {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      width: 280px;
+      background: var(--panel-glass);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      z-index: 10;
+    }
+    .section-label {
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .mode-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 4px;
+    }
+    button {
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      border-radius: 7px;
+      padding: 6px 9px;
+      font-size: 11.5px;
+      font-weight: 500;
+      text-align: left;
+      cursor: pointer;
+      transition: 0.14s ease;
+    }
+    button:hover {
+      border-color: rgba(56, 189, 248, 0.6);
+      background: rgba(56, 189, 248, 0.12);
+    }
+    button.active {
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.22);
+      color: #fff;
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.22);
+    }
+    .row {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+    .row button {
+      flex: 1;
+      text-align: center;
+    }
+    .params-pane {
+      background: var(--panel);
+      border-left: 1px solid var(--border);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      overflow-y: auto;
+    }
+    .param-group {
+      background: rgba(0, 0, 0, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 8px;
+      padding: 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .param-row {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .param-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11.5px;
+      gap: 8px;
+    }
+    .param-top span {
+      color: var(--muted);
+    }
+    .param-top input[type="number"] {
+      width: 74px;
+      padding: 3px 6px;
+      text-align: right;
+      color: var(--accent);
+    }
+    .param-top input[type="color"] {
+      width: 48px;
+      height: 24px;
+      padding: 0;
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 4px;
+      background: transparent;
+      cursor: pointer;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      margin: 0;
+    }
+    .toggle-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: var(--text);
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 7px;
+      padding: 6px 9px;
+    }
+    .safe-note {
+      font-size: 11px;
+      line-height: 1.4;
+      color: #a5e8d4;
+      background: rgba(52, 211, 153, 0.08);
+      border: 1px solid rgba(52, 211, 153, 0.28);
+      border-radius: 7px;
+      padding: 7px 9px;
+    }
+    .toast {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: rgba(8, 25, 42, 0.95);
+      border: 1px solid var(--accent);
+      color: #fff;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-family: Consolas, monospace;
+      opacity: 0;
+      pointer-events: none;
+      transition: 0.2s ease;
+      z-index: 30;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three/build/three.module.js",
+        "three/addons/": "./vendor/three/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="app-shell" class="app-shell">
+    <section class="editor-pane">
+      <div class="editor-header">
+        <div class="title-row">
+          <div id="editor-title" class="title">Live Code Editor</div>
+          <div id="conn-badge" class="badge"><span class="dot"></span><span id="conn-text">LIVE</span></div>
+        </div>
+        <div class="row">
+          <select id="file-select" style="flex:1">
+            <option value="LivingEntityRendererMixin.java">LivingEntityRendererMixin.java (Wheel &amp; Slam)</option>
+            <option value="ThrownWaterAxeRenderer.java">ThrownWaterAxeRenderer.java (Thrown Spin)</option>
+            <option value="AvatarRendererMixin.java">AvatarRendererMixin.java (Spin Rate)</option>
+            <option value="HumanoidModelMixin.java">HumanoidModelMixin.java (Arm &amp; Head Pose)</option>
+            <option value="ItemInHandRendererMixin.java">ItemInHandRendererMixin.java (1st-Person Pose)</option>
+            <option value="WaterWheelStateManager.java">WaterWheelStateManager.java (Aura &amp; Slam)</option>
+            <option value="ThrownWaterAxeEntity.java">ThrownWaterAxeEntity.java (Projectile Stats)</option>
+            <option value="water_wheel_axe.json">water_wheel_axe.json (3D Axe Model)</option>
+            <option value="water_wheel_axe_thrown.json">water_wheel_axe_thrown.json (Combined Model)</option>
+            <option value="water_wheel_ring.json">water_wheel_ring.json (Water Wheel Model)</option>
+          </select>
+          <button id="btn-reset-file" style="flex:0 0 auto">Reset</button>
+          <button id="btn-download-file" style="flex:0 0 auto">Export</button>
+        </div>
+      </div>
+      <textarea id="code-editor" spellcheck="false"></textarea>
+      <div class="editor-footer">
+        <span id="editor-status">Ready</span>
+        <span id="editor-lines">0 lines</span>
+      </div>
+    </section>
+
+    <main class="viewport-pane">
+      <div id="canvas-host"></div>
+
+      <div class="hud-top-left">
+        <div class="title-row">
+          <div class="title">Water Wheel Axe Studio</div>
+          <button id="btn-toggle-editor" style="padding:4px 8px;font-size:11px">Hide Code</button>
+        </div>
+        <div class="mode-grid" id="mode-buttons">
+          <button data-mode="axe" class="active">1. Battle Axe (3D Model)</button>
+          <button data-mode="thrown">2. Thrown Water Wheel Axe</button>
+          <button data-mode="wheel">3. Water Wheel Ring (Animated)</button>
+          <button data-mode="charging">4. Two-Handed Charge + Aura</button>
+          <button data-mode="slam">5. Ground-Chop Shockwave Slam</button>
+        </div>
+        <div class="row">
+          <button id="btn-play">Pause</button>
+          <button id="btn-reset-cam">Reset Cam</button>
+          <button id="btn-grid">Grid: On</button>
+        </div>
+        <div class="param-row">
+          <div class="param-top">
+            <span>Speed</span>
+            <strong id="speed-val" style="color:var(--accent)">1.0x</strong>
+          </div>
+          <input id="speed-slider" type="range" min="0" max="2.5" step="0.1" value="1.0" />
+        </div>
+      </div>
+    </main>
+
+    <aside class="params-pane">
+      <div class="title-row">
+        <div class="title">Live Parameters</div>
+        <span id="last-event-time" style="font-size:11px;color:var(--muted)">Ready</span>
+      </div>
+      <div id="sandbox-note" class="safe-note" style="display:none">
+        Non-destructive sandbox: changes preview live in your browser and never modify the original mod JAR/repository.
+      </div>
+      <label class="toggle-line">
+        <span id="write-toggle-label">Auto-Write Sliders → Java</span>
+        <input id="chk-write-java" type="checkbox" checked />
+      </label>
+      <div id="param-controls"></div>
+    </aside>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script type="module" src="./viewer.js"></script>
+</body>
+</html>
