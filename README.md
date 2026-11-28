@@ -8,7 +8,8 @@
 A **Blue Berserker Greataxe** mod featuring a 10-second rotating **Water Wheel defensive shield**, a **Ground-Chop Shockwave Slam**, and a **Thrown Vertical Water Wheel** projectile that detonates a hydro-slash shockwave and returns along a curved parabolic boomerang path.
 
 > **Interactive Live 3D Studio (Safe Browser Sandbox):**
-> This repository includes a Three.js **Live Code & 3D Parameters Studio** (`live-preview/`, configured for Vercel via `vercel.json`). Any edits made in the public web studio run inside your browser sandbox (`SANDBOX LIVE`) and **never modify the original mod or compiled `.jar`**.
+> - **Live Web App:** https://jai1aiger.github.io/water-wheel-battle-axe/
+> - This repository includes a Three.js **Live Code & 3D Parameters Studio** (`live-preview/`, deployed to GitHub Pages and Vercel-ready via `vercel.json`). Any edits made in the public web studio run inside your browser sandbox (`SANDBOX LIVE`) and **never modify the original mod or compiled `.jar`**.
 
 ---
 
@@ -64,8 +65,9 @@ Craft with **1 Netherite Axe** in the center surrounded by **4 Beacons** and **4
 
 ## Live 3D Studio & Parameter Preview (`live-preview/`)
 
-### Hosted Live View (Vercel — Browser Sandbox)
-Deploy directly to Vercel using the included [`vercel.json`](./vercel.json):
+### Hosted Live View (Direct Link + Vercel)
+- **Live Deployed Studio (GitHub Pages):** https://jai1aiger.github.io/water-wheel-battle-axe/
+- **Vercel One-Click Deploy:** Deploy directly to Vercel using [`vercel.json`](./vercel.json):
 
 [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/jai1aiger/water-wheel-battle-axe)
 

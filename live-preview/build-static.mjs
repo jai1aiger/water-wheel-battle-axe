@@ -24,6 +24,7 @@ function copyDirRecursive(src, dest) {
 
 fs.rmSync(DIST_DIR, { recursive: true, force: true });
 fs.mkdirSync(DIST_DIR, { recursive: true });
+fs.writeFileSync(path.join(DIST_DIR, '.nojekyll'), '');
 
 copyDirRecursive(PUBLIC_DIR, DIST_DIR);
 
